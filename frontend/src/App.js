@@ -74,6 +74,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Navbar cartCount={cartCount} />
+        <SpinWheel />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
