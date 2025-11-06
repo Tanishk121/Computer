@@ -233,9 +233,12 @@ const ProductDetail = ({ addToCart }) => {
               <ShoppingBag className="w-5 h-5" />
               <span>ADD TO CART</span>
             </button>
-            <button className="w-full border-2 border-black py-4 font-medium flex items-center justify-center space-x-2 hover:bg-gray-50 transition-colors">
-              <Heart className="w-5 h-5" />
-              <span>ADD TO WISHLIST</span>
+            <button 
+              onClick={handleBuyNow}
+              className="w-full border-2 border-black py-4 font-medium flex items-center justify-center space-x-2 hover:bg-black hover:text-white transition-colors"
+            >
+              <Zap className="w-5 h-5" />
+              <span>BUY NOW</span>
             </button>
           </div>
 
