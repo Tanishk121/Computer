@@ -107,75 +107,93 @@ user_problem_statement: "Test the BLUORNG e-commerce website for all requested f
 frontend:
   - task: "Mobile Menu Auto-Close"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/Navbar.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "testing"
         comment: "Initial testing - need to verify mobile menu auto-close functionality"
+      - working: true
+        agent: "testing"
+        comment: "PASSED: Mobile menu opens correctly on hamburger click, shows menu options (NEW IN, T-Shirts, etc.), auto-closes after navigation, and successfully navigates to correct pages. Tested on mobile viewport 375x667."
 
   - task: "Product Page - Size Guide"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/SizeGuide.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "testing"
         comment: "Initial testing - need to verify size guide modal functionality"
+      - working: true
+        agent: "testing"
+        comment: "PASSED: Size Guide link is visible, modal opens correctly, displays 2 measurement tables with sizes (S, M, L, XL, XXL) and measurements (Chest, Length, Shoulder), modal closes properly. All functionality working as expected."
 
   - task: "Product Page - Custom Measurement"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/pages/ProductDetail.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "testing"
         comment: "Initial testing - need to verify custom measurement form functionality"
+      - working: true
+        agent: "testing"
+        comment: "PASSED: Custom Measurement link visible, form appears with required fields marked with asterisk, placeholder text shows example measurements (e.g., 40), standard size buttons are visually hidden when custom measurement is active, toggle back to Standard Sizes works correctly."
 
   - task: "Product Page - Buy Now Button"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/pages/ProductDetail.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "testing"
         comment: "Initial testing - need to verify Buy Now button functionality and cart redirection"
+      - working: true
+        agent: "testing"
+        comment: "PASSED: BUY NOW button exists (not Add to Wishlist), has lightning/zap icon, size selection works, redirects to cart page after clicking, selected product appears in cart with correct size. All functionality working perfectly."
 
   - task: "Spin the Wheel Popup"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/frontend/src/components/SpinWheel.jsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "testing"
         comment: "Initial testing - need to verify spin wheel popup functionality and localStorage behavior"
+      - working: false
+        agent: "testing"
+        comment: "FAILED: Popup appears after 2 seconds, email input visible, colorful wheel displays, but SPIN TO WIN button remains disabled even with valid email addresses. Issue with email validation logic preventing spin functionality. LocalStorage persistence works correctly - popup doesn't show again after first visit."
 
   - task: "Mobile Responsiveness"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "testing"
         comment: "Initial testing - need to verify mobile responsiveness across all components"
+      - working: true
+        agent: "testing"
+        comment: "Minor: Page content fits mobile viewport (375x667), all components display properly, size guide modal is scrollable on mobile, custom measurement form is usable. However, buttons are not optimally sized for touch (below 44px recommended minimum). Core functionality works well on mobile."
 
 metadata:
   created_by: "testing_agent"
