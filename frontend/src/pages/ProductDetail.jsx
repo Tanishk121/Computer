@@ -31,18 +31,62 @@ const ProductDetail = ({ addToCart }) => {
   }
 
   const handleAddToCart = () => {
-    if (!selectedSize) {
+    if (!selectedSize && !showCustomMeasurement) {
       toast({
-        title: "Please select a size",
+        title: "Please select a size or provide custom measurements",
         variant: "destructive"
       });
       return;
     }
-    addToCart({ ...product, size: selectedSize });
+    
+    if (showCustomMeasurement) {
+      if (!customMeasurements.chest || !customMeasurements.length) {
+        toast({
+          title: "Please provide at least chest and length measurements",
+          variant: "destructive"
+        });
+        return;
+      }
+    }
+    
+    const cartItem = showCustomMeasurement 
+      ? { ...product, size: 'Custom', customMeasurements }
+      : { ...product, size: selectedSize };
+    
+    addToCart(cartItem);
     toast({
       title: "Added to cart",
-      description: `${product.name} - Size ${selectedSize}`
+      description: showCustomMeasurement 
+        ? `${product.name} - Custom measurements` 
+        : `${product.name} - Size ${selectedSize}`
     });
+  };
+
+  const handleBuyNow = () => {
+    if (!selectedSize && !showCustomMeasurement) {
+      toast({
+        title: "Please select a size or provide custom measurements",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    if (showCustomMeasurement) {
+      if (!customMeasurements.chest || !customMeasurements.length) {
+        toast({
+          title: "Please provide at least chest and length measurements",
+          variant: "destructive"
+        });
+        return;
+      }
+    }
+    
+    const cartItem = showCustomMeasurement 
+      ? { ...product, size: 'Custom', customMeasurements }
+      : { ...product, size: selectedSize };
+    
+    addToCart(cartItem);
+    navigate('/cart');
   };
 
   return (
