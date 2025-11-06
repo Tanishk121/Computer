@@ -1,11 +1,17 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Search, User, ShoppingBag, Menu, X } from 'lucide-react';
 
 const Navbar = ({ cartCount = 0 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleNavigation = (path) => {
+    navigate(path);
+    setIsMenuOpen(false); // Close menu on navigation
+  };
 
   return (
     <>
@@ -19,7 +25,7 @@ const Navbar = ({ cartCount = 0 }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link to="/" className="flex-shrink-0">
+            <Link to="/" className="flex-shrink-0" onClick={() => setIsMenuOpen(false)}>
               <h1 className="text-2xl font-bold tracking-tight">BLUORNG</h1>
             </Link>
 
@@ -101,13 +107,13 @@ const Navbar = ({ cartCount = 0 }) => {
         {isMenuOpen && (
           <div className="md:hidden border-t border-gray-200">
             <div className="px-4 py-4 space-y-3">
-              <Link to="/new-in" className="block text-sm font-medium py-2">NEW IN</Link>
-              <Link to="/category/t-shirts" className="block text-sm py-2">T-Shirts</Link>
-              <Link to="/category/hoodies" className="block text-sm py-2">Hoodies</Link>
-              <Link to="/category/sweatshirts" className="block text-sm py-2">Sweatshirts</Link>
-              <Link to="/category/jackets" className="block text-sm py-2">Jackets</Link>
-              <Link to="/stores" className="block text-sm font-medium py-2">STORES</Link>
-              <Link to="/login" className="block text-sm font-medium py-2">LOGIN</Link>
+              <button onClick={() => handleNavigation('/new-in')} className="block text-sm font-medium py-2 w-full text-left">NEW IN</button>
+              <button onClick={() => handleNavigation('/category/t-shirts')} className="block text-sm py-2 w-full text-left">T-Shirts</button>
+              <button onClick={() => handleNavigation('/category/hoodies')} className="block text-sm py-2 w-full text-left">Hoodies</button>
+              <button onClick={() => handleNavigation('/category/sweatshirts')} className="block text-sm py-2 w-full text-left">Sweatshirts</button>
+              <button onClick={() => handleNavigation('/category/jackets')} className="block text-sm py-2 w-full text-left">Jackets</button>
+              <button onClick={() => handleNavigation('/stores')} className="block text-sm font-medium py-2 w-full text-left">STORES</button>
+              <button onClick={() => handleNavigation('/login')} className="block text-sm font-medium py-2 w-full text-left">LOGIN</button>
             </div>
           </div>
         )}
