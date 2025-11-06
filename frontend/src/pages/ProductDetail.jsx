@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { products } from '../data/mockData';
-import { ShoppingBag, Heart } from 'lucide-react';
+import { ShoppingBag, Ruler, Zap } from 'lucide-react';
 import { useToast } from '../hooks/use-toast';
+import SizeGuide from '../components/SizeGuide';
 
 const ProductDetail = ({ addToCart }) => {
   const { id } = useParams();
@@ -11,6 +12,14 @@ const ProductDetail = ({ addToCart }) => {
   const product = products.find(p => p.id === parseInt(id));
   const [selectedSize, setSelectedSize] = useState('');
   const [currentImage, setCurrentImage] = useState(0);
+  const [showSizeGuide, setShowSizeGuide] = useState(false);
+  const [showCustomMeasurement, setShowCustomMeasurement] = useState(false);
+  const [customMeasurements, setCustomMeasurements] = useState({
+    chest: '',
+    length: '',
+    shoulder: '',
+    sleeve: ''
+  });
 
   if (!product) {
     return (
