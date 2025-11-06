@@ -101,3 +101,99 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test the BLUORNG e-commerce website for all requested features: Mobile Menu Auto-Close, Product Page Size Guide, Product Page Custom Measurement, Product Page Buy Now Button, Spin the Wheel Popup, and Mobile Responsiveness"
+
+frontend:
+  - task: "Mobile Menu Auto-Close"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Navbar.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify mobile menu auto-close functionality"
+
+  - task: "Product Page - Size Guide"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/SizeGuide.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify size guide modal functionality"
+
+  - task: "Product Page - Custom Measurement"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/ProductDetail.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify custom measurement form functionality"
+
+  - task: "Product Page - Buy Now Button"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/ProductDetail.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify Buy Now button functionality and cart redirection"
+
+  - task: "Spin the Wheel Popup"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/SpinWheel.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify spin wheel popup functionality and localStorage behavior"
+
+  - task: "Mobile Responsiveness"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify mobile responsiveness across all components"
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+
+test_plan:
+  current_focus:
+    - "Mobile Menu Auto-Close"
+    - "Product Page - Size Guide"
+    - "Product Page - Custom Measurement"
+    - "Product Page - Buy Now Button"
+    - "Spin the Wheel Popup"
+    - "Mobile Responsiveness"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "testing"
+    message: "Starting comprehensive testing of BLUORNG e-commerce website features. Will test mobile menu, product page features, spin wheel popup, and mobile responsiveness."
