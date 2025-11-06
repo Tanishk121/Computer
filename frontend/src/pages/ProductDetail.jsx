@@ -132,22 +132,96 @@ const ProductDetail = ({ addToCart }) => {
 
           {/* Size Selection */}
           <div className="mb-8">
-            <h3 className="text-sm font-bold mb-3">SELECT SIZE</h3>
-            <div className="flex flex-wrap gap-3">
-              {product.sizes.map(size => (
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-bold">SELECT SIZE</h3>
+              <div className="flex items-center space-x-4">
                 <button
-                  key={size}
-                  onClick={() => setSelectedSize(size)}
-                  className={`px-6 py-3 border-2 font-medium transition-colors ${
-                    selectedSize === size
-                      ? 'border-black bg-black text-white'
-                      : 'border-gray-300 hover:border-black'
-                  }`}
+                  onClick={() => setShowSizeGuide(true)}
+                  className="text-xs underline hover:no-underline flex items-center space-x-1"
                 >
-                  {size}
+                  <Ruler className="w-4 h-4" />
+                  <span>Size Guide</span>
                 </button>
-              ))}
+                <button
+                  onClick={() => {
+                    setShowCustomMeasurement(!showCustomMeasurement);
+                    if (!showCustomMeasurement) setSelectedSize('');
+                  }}
+                  className="text-xs underline hover:no-underline"
+                >
+                  {showCustomMeasurement ? 'Standard Sizes' : 'Custom Measurement'}
+                </button>
+              </div>
             </div>
+
+            {!showCustomMeasurement ? (
+              <div className="flex flex-wrap gap-3">
+                {product.sizes.map(size => (
+                  <button
+                    key={size}
+                    onClick={() => setSelectedSize(size)}
+                    className={`px-6 py-3 border-2 font-medium transition-colors ${
+                      selectedSize === size
+                        ? 'border-black bg-black text-white'
+                        : 'border-gray-300 hover:border-black'
+                    }`}
+                  >
+                    {size}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="bg-gray-50 p-4 space-y-4">
+                <p className="text-xs text-gray-600 mb-4">
+                  Provide your measurements in inches for a perfect custom fit
+                </p>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium mb-1">Chest *</label>
+                    <input
+                      type="number"
+                      value={customMeasurements.chest}
+                      onChange={(e) => setCustomMeasurements({...customMeasurements, chest: e.target.value})}
+                      placeholder="e.g., 40"
+                      className="w-full px-3 py-2 border border-gray-300 text-sm focus:outline-none focus:border-black"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium mb-1">Length *</label>
+                    <input
+                      type="number"
+                      value={customMeasurements.length}
+                      onChange={(e) => setCustomMeasurements({...customMeasurements, length: e.target.value})}
+                      placeholder="e.g., 28"
+                      className="w-full px-3 py-2 border border-gray-300 text-sm focus:outline-none focus:border-black"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium mb-1">Shoulder</label>
+                    <input
+                      type="number"
+                      value={customMeasurements.shoulder}
+                      onChange={(e) => setCustomMeasurements({...customMeasurements, shoulder: e.target.value})}
+                      placeholder="e.g., 18"
+                      className="w-full px-3 py-2 border border-gray-300 text-sm focus:outline-none focus:border-black"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium mb-1">Sleeve</label>
+                    <input
+                      type="number"
+                      value={customMeasurements.sleeve}
+                      onChange={(e) => setCustomMeasurements({...customMeasurements, sleeve: e.target.value})}
+                      placeholder="e.g., 8.5"
+                      className="w-full px-3 py-2 border border-gray-300 text-sm focus:outline-none focus:border-black"
+                    />
+                  </div>
+                </div>
+                <p className="text-xs text-gray-500 italic">
+                  * Required fields. Custom orders may take 5-7 additional business days.
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Add to Cart */}
