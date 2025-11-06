@@ -278,6 +278,9 @@ const ProductDetail = ({ addToCart }) => {
           ))}
         </div>
       </section>
+
+      {/* Size Guide Modal */}
+      <SizeGuide isOpen={showSizeGuide} onClose={() => setShowSizeGuide(false)} />
     </div>
   );
 };
